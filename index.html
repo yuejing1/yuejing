@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的月经记录</title>
+
+<title>蒂肌修行记录</title>
 
 <style>
 * {
@@ -13,20 +14,23 @@
 
 body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                 "Microsoft YaHei", sans-serif;
-    background: #fff5f7;
-    color: #4b3b40;
+    background: #f8f5ef;
+    color: #443d38;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Microsoft YaHei",
+        sans-serif;
 }
 
 .app {
     max-width: 500px;
     margin: auto;
-    min-height: 100vh;
-    padding: 20px 16px 30px;
+    padding: 20px 15px 40px;
 }
 
 /* 顶部 */
+
 .header {
     text-align: center;
     margin-bottom: 18px;
@@ -34,40 +38,73 @@ body {
 
 .header h1 {
     margin: 0;
-    font-size: 25px;
+    font-size: 26px;
+    letter-spacing: 4px;
 }
 
 .header p {
     margin: 7px 0 0;
-    color: #9b7d86;
+    color: #9c9187;
     font-size: 13px;
 }
 
-/* 信息卡 */
-.info-card {
+/* 数据卡 */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.stat {
     background: white;
-    border-radius: 18px;
-    padding: 16px;
-    margin-bottom: 15px;
-    box-shadow: 0 5px 18px rgba(180, 100, 120, 0.08);
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(80,60,40,.06);
 }
 
-.info-title {
-    font-size: 13px;
-    color: #9b7d86;
+.stat-title {
+    font-size: 12px;
+    color: #a0968d;
     margin-bottom: 5px;
 }
 
-.info-value {
-    font-size: 18px;
+.stat-value {
+    font-size: 23px;
     font-weight: bold;
 }
 
-/* 月份切换 */
+/* 称号 */
+
+.title-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(80,60,40,.06);
+}
+
+.rank {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.comment {
+    color: #8f857c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* 月份 */
+
 .month-bar {
     background: white;
-    border-radius: 18px;
-    padding: 13px;
+    border-radius: 16px;
+    padding: 10px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -75,27 +112,27 @@ body {
 }
 
 .month-bar button {
-    border: none;
-    background: #fff0f3;
-    color: #d65c7a;
     width: 38px;
     height: 38px;
+    border: none;
     border-radius: 50%;
+    background: #f0ece5;
     font-size: 20px;
     cursor: pointer;
 }
 
-.month-title {
-    font-size: 18px;
+.month-name {
+    font-size: 17px;
     font-weight: bold;
 }
 
 /* 日历 */
+
 .calendar {
     background: white;
     border-radius: 18px;
-    padding: 13px;
-    box-shadow: 0 5px 18px rgba(180, 100, 120, 0.08);
+    padding: 12px;
+    box-shadow: 0 4px 15px rgba(80,60,40,.06);
 }
 
 .weekdays,
@@ -106,30 +143,29 @@ body {
 }
 
 .weekdays {
-    margin-bottom: 7px;
+    margin-bottom: 5px;
 }
 
 .weekdays div {
     text-align: center;
     font-size: 12px;
-    color: #a58d94;
-    padding: 6px 0;
+    color: #aaa097;
+    padding: 5px 0;
 }
 
 .day {
     height: 48px;
-    border-radius: 13px;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    border-radius: 12px;
     cursor: pointer;
     position: relative;
     font-size: 14px;
-    transition: 0.15s;
 }
 
 .day:hover {
-    background: #fff0f3;
+    background: #f4f0e9;
 }
 
 .empty {
@@ -137,125 +173,85 @@ body {
 }
 
 /* 今天 */
+
 .today {
-    border: 2px solid #e7869d;
+    border: 2px solid #a99b88;
 }
 
-/* 月经 */
-.period {
-    background: #f39aaa !important;
+/* 已记录 */
+
+.recorded {
+    background: #d9c8a9;
     color: white;
     font-weight: bold;
 }
 
-/* 预测月经 */
-.predicted-period {
-    background: #ffe0e7;
-    color: #d65c7a;
+.recorded::after {
+    content: "✓";
+    position: absolute;
+    bottom: 2px;
+    right: 5px;
+    font-size: 10px;
 }
 
-/* 排卵期 */
-.ovulation {
-    background: #fff0bd;
-    color: #9b7620;
-}
+/* 提示 */
 
-/* 排卵日 */
-.ovulation-day {
-    background: #f7cf65;
-    color: white;
-    font-weight: bold;
-}
-
-/* 说明 */
-.legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 15px;
-    font-size: 12px;
-    color: #8f777f;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-}
-
-.dot-period {
-    background: #f39aaa;
-}
-
-.dot-predicted {
-    background: #ffe0e7;
-}
-
-.dot-ovulation {
-    background: #f7cf65;
-}
-
-/* 操作提示 */
 .tip {
-    margin-top: 15px;
-    background: #fff;
+    background: white;
     border-radius: 16px;
     padding: 14px;
-    font-size: 13px;
+    margin-top: 12px;
+    color: #91877e;
+    font-size: 12px;
     line-height: 1.7;
-    color: #8d747c;
 }
 
-/* 记录 */
+/* 历史记录 */
+
 .records {
-    margin-top: 15px;
     background: white;
     border-radius: 18px;
     padding: 16px;
+    margin-top: 12px;
 }
 
 .records h2 {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     font-size: 17px;
 }
 
-.record {
-    padding: 10px 0;
-    border-bottom: 1px solid #f4e5e9;
+.record-item {
+    padding: 9px 0;
+    border-bottom: 1px solid #eee9e2;
     font-size: 13px;
 }
 
-.record:last-child {
+.record-item:last-child {
     border-bottom: none;
 }
 
 .delete {
     float: right;
-    color: #d96d87;
+    color: #b38c80;
     cursor: pointer;
 }
 
 /* 弹窗 */
+
 .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(60, 40, 45, 0.3);
-    align-items: center;
+    background: rgba(40,35,30,.3);
     justify-content: center;
+    align-items: center;
     padding: 20px;
 }
 
 .modal-box {
-    background: white;
     width: 100%;
-    max-width: 350px;
+    max-width: 340px;
+    background: white;
     border-radius: 20px;
     padding: 22px;
     text-align: center;
@@ -268,58 +264,116 @@ body {
 .modal-box button {
     width: 100%;
     border: none;
-    padding: 12px;
     border-radius: 12px;
-    margin-top: 9px;
-    font-size: 15px;
+    padding: 12px;
+    margin-top: 8px;
     cursor: pointer;
+    font-size: 14px;
 }
 
-.start-btn {
-    background: #f39aaa;
+.confirm {
+    background: #b6a27f;
     color: white;
 }
 
-.end-btn {
-    background: #fff0f3;
-    color: #d65c7a;
+.cancel {
+    background: #eeeae4;
+    color: #665f58;
 }
 
-.cancel-btn {
-    background: #eee;
-    color: #666;
-}
 </style>
 </head>
+
 
 <body>
 
 <div class="app">
 
     <div class="header">
-        <h1>🌷 我的月经记录</h1>
+
+        <h1>☯ 蒂肌修行记录</h1>
+
         <p id="todayText"></p>
+
     </div>
 
-    <div class="info-card">
-        <div class="info-title">下一次月经预计</div>
-        <div class="info-value" id="nextPeriod">暂无记录</div>
+
+    <!-- 数据 -->
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <div class="stat-title">
+                本月记录
+            </div>
+
+            <div class="stat-value"
+                 id="monthCount">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-title">
+                平均间隔
+            </div>
+
+            <div class="stat-value"
+                 id="averageDays">
+                暂无
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="info-card">
-        <div class="info-title">预计排卵日</div>
-        <div class="info-value" id="ovulationDate">暂无记录</div>
+
+    <!-- 称号 -->
+
+    <div class="title-card">
+
+        <div class="rank"
+             id="rank">
+            初入修行
+        </div>
+
+        <div class="comment"
+             id="comment">
+            尚无足够记录，继续积累修行记录吧。
+        </div>
+
     </div>
+
+
+    <!-- 月份 -->
 
     <div class="month-bar">
-        <button onclick="changeMonth(-1)">‹</button>
-        <div class="month-title" id="monthTitle"></div>
-        <button onclick="changeMonth(1)">›</button>
+
+        <button onclick="changeMonth(-1)">
+            ‹
+        </button>
+
+        <div class="month-name"
+             id="monthName">
+        </div>
+
+        <button onclick="changeMonth(1)">
+            ›
+        </button>
+
     </div>
+
+
+    <!-- 日历 -->
 
     <div class="calendar">
 
         <div class="weekdays">
+
             <div>日</div>
             <div>一</div>
             <div>二</div>
@@ -327,38 +381,33 @@ body {
             <div>四</div>
             <div>五</div>
             <div>六</div>
+
         </div>
 
-        <div class="days" id="days"></div>
-
-        <div class="legend">
-            <div class="legend-item">
-                <span class="dot dot-period"></span>
-                月经
-            </div>
-
-            <div class="legend-item">
-                <span class="dot dot-predicted"></span>
-                预计月经
-            </div>
-
-            <div class="legend-item">
-                <span class="dot dot-ovulation"></span>
-                排卵期
-            </div>
+        <div class="days"
+             id="days">
         </div>
 
     </div>
+
 
     <div class="tip">
-        💡 点击日期记录月经。<br>
-        第一次点击可以记录「月经开始」，再次点击其他日期可以记录「月经结束」。
-        程序会根据历史记录估算你的周期。
+
+        💡 点击日历上的日期即可记录或取消当天自慰记录。<br>
+        数据保存在当前浏览器中，不会自动上传。
+
     </div>
 
+
+    <!-- 历史记录 -->
+
     <div class="records">
-        <h2>📖 我的记录</h2>
-        <div id="records"></div>
+
+        <h2>📜 蒂肌修行记录</h2>
+
+        <div id="records">
+        </div>
+
     </div>
 
 </div>
@@ -366,7 +415,8 @@ body {
 
 <!-- 弹窗 -->
 
-<div class="modal" id="modal">
+<div class="modal"
+     id="modal">
 
     <div class="modal-box">
 
@@ -374,16 +424,18 @@ body {
 
         <p id="selectedDate"></p>
 
-        <button class="start-btn" onclick="setStart()">
-            🩸 月经开始
+        <button class="confirm"
+                onclick="confirmRecord()">
+
+            ✓ 记录今日修行
+
         </button>
 
-        <button class="end-btn" onclick="setEnd()">
-            🌸 月经结束
-        </button>
+        <button class="cancel"
+                onclick="closeModal()">
 
-        <button class="cancel-btn" onclick="closeModal()">
             取消
+
         </button>
 
     </div>
@@ -393,41 +445,35 @@ body {
 
 <script>
 
-/* =========================
+/* ============================
    数据
-========================= */
+============================ */
+
+let records =
+    JSON.parse(
+        localStorage.getItem("practiceRecords")
+    ) || [];
 
 let currentDate = new Date();
 
 let selectedDate = null;
 
-let periods =
-    JSON.parse(localStorage.getItem("periodRecords")) || [];
 
-
-/*
-periods 格式：
-
-[
-    {
-        start: "2026-08-01",
-        end: "2026-08-05"
-    }
-]
-*/
-
-
-/* =========================
+/* ============================
    日期工具
-========================= */
+============================ */
 
 function formatDate(date) {
 
     const y = date.getFullYear();
 
-    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const m =
+        String(date.getMonth()+1)
+        .padStart(2,"0");
 
-    const d = String(date.getDate()).padStart(2, "0");
+    const d =
+        String(date.getDate())
+        .padStart(2,"0");
 
     return `${y}-${m}-${d}`;
 }
@@ -435,622 +481,522 @@ function formatDate(date) {
 
 function parseDate(str) {
 
-    const [y, m, d] = str.split("-").map(Number);
+    const parts =
+        str.split("-").map(Number);
 
-    return new Date(y, m - 1, d);
+    return new Date(
+        parts[0],
+        parts[1]-1,
+        parts[2]
+    );
 }
 
 
-function addDays(date, days) {
+function daysBetween(a,b) {
 
-    const result = new Date(date);
+    const oneDay =
+        1000 * 60 * 60 * 24;
 
-    result.setDate(result.getDate() + days);
+    return Math.round(
+        Math.abs(b-a) / oneDay
+    );
 
-    return result;
 }
 
 
-function daysBetween(a, b) {
-
-    const oneDay = 1000 * 60 * 60 * 24;
-
-    return Math.round((b - a) / oneDay);
-}
-
-
-/* =========================
+/* ============================
    初始化
-========================= */
+============================ */
 
 function init() {
 
     const today = new Date();
 
-    document.getElementById("todayText").innerText =
-        `今天是 ${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日`;
+    document
+        .getElementById("todayText")
+        .innerText =
+        `今天是 ${today.getFullYear()}年
+        ${today.getMonth()+1}月
+        ${today.getDate()}日`;
 
     renderCalendar();
 
     renderRecords();
 
-    calculatePrediction();
+    updateStats();
+
 }
 
 
 init();
 
 
-/* =========================
+/* ============================
    日历
-========================= */
+============================ */
 
 function renderCalendar() {
 
-    const year = currentDate.getFullYear();
+    const year =
+        currentDate.getFullYear();
 
-    const month = currentDate.getMonth();
+    const month =
+        currentDate.getMonth();
 
-    document.getElementById("monthTitle").innerText =
-        `${year}年 ${month + 1}月`;
 
-    const daysContainer =
+    document
+        .getElementById("monthName")
+        .innerText =
+        `${year}年 ${month+1}月`;
+
+
+    const container =
         document.getElementById("days");
 
-    daysContainer.innerHTML = "";
+    container.innerHTML = "";
+
 
     const firstDay =
-        new Date(year, month, 1).getDay();
+        new Date(
+            year,
+            month,
+            1
+        ).getDay();
+
 
     const daysInMonth =
-        new Date(year, month + 1, 0).getDate();
+        new Date(
+            year,
+            month+1,
+            0
+        ).getDate();
 
 
-    // 前面的空格
+    /* 前面的空格 */
 
-    for (let i = 0; i < firstDay; i++) {
+    for(
+        let i=0;
+        i<firstDay;
+        i++
+    ){
 
-        const empty = document.createElement("div");
+        const empty =
+            document.createElement("div");
 
-        empty.className = "day empty";
+        empty.className =
+            "day empty";
 
-        daysContainer.appendChild(empty);
+        container.appendChild(empty);
+
     }
 
 
-    // 日期
+    /* 日期 */
 
-    for (let d = 1; d <= daysInMonth; d++) {
+    for(
+        let d=1;
+        d<=daysInMonth;
+        d++
+    ){
 
-        const date = new Date(year, month, d);
-
-        const dateString = formatDate(date);
-
-        const day = document.createElement("div");
-
-        day.className = "day";
-
-        day.innerText = d;
+        const date =
+            new Date(
+                year,
+                month,
+                d
+            );
 
 
-        // 今天
+        const dateString =
+            formatDate(date);
 
-        if (dateString === formatDate(new Date())) {
+
+        const day =
+            document.createElement("div");
+
+        day.className="day";
+
+        day.innerText=d;
+
+
+        /* 今天 */
+
+        if(
+            dateString ===
+            formatDate(new Date())
+        ){
 
             day.classList.add("today");
+
         }
 
 
-        // 月经日期
+        /* 已记录 */
 
-        if (isPeriodDate(date)) {
+        if(
+            records.includes(dateString)
+        ){
 
-            day.classList.add("period");
+            day.classList.add("recorded");
+
         }
 
 
-        // 预测月经
-
-        if (isPredictedPeriod(date)) {
-
-            day.classList.add("predicted-period");
-        }
-
-
-        // 排卵期
-
-        if (isOvulationWindow(date)) {
-
-            day.classList.add("ovulation");
-        }
-
-
-        // 排卵日
-
-        if (isOvulationDay(date)) {
-
-            day.classList.remove("ovulation");
-
-            day.classList.add("ovulation-day");
-        }
-
-
-        day.onclick = function() {
+        day.onclick=function(){
 
             openModal(dateString);
 
         };
 
 
-        daysContainer.appendChild(day);
+        container.appendChild(day);
+
     }
+
 }
 
 
-/* =========================
+/* ============================
    月份切换
-========================= */
+============================ */
 
-function changeMonth(amount) {
+function changeMonth(amount){
 
     currentDate.setMonth(
-        currentDate.getMonth() + amount
+        currentDate.getMonth()+amount
     );
 
     renderCalendar();
+
 }
 
 
-/* =========================
+/* ============================
    弹窗
-========================= */
+============================ */
 
-function openModal(date) {
+function openModal(date){
 
-    selectedDate = date;
+    selectedDate=date;
 
-    document.getElementById("selectedDate").innerText =
-        date.replace(/-/g, " / ");
+    document
+        .getElementById("selectedDate")
+        .innerText =
+        date.replace(/-/g," / ");
 
-    document.getElementById("modal").style.display =
-        "flex";
+    document
+        .getElementById("modal")
+        .style.display="flex";
+
 }
 
 
-function closeModal() {
+function closeModal(){
 
-    document.getElementById("modal").style.display =
-        "none";
+    document
+        .getElementById("modal")
+        .style.display="none";
+
 }
 
 
-/* =========================
-   设置月经开始
-========================= */
+/* ============================
+   添加记录
+============================ */
 
-function setStart() {
+function confirmRecord(){
 
-    const date = selectedDate;
+    if(
+        records.includes(selectedDate)
+    ){
 
-    // 如果已有记录包含这一天，先处理
+        records =
+            records.filter(
+                x=>x!==selectedDate
+            );
 
-    let record = periods.find(
-        p => p.start === date
-    );
+    }else{
 
-    if (record) {
+        records.push(selectedDate);
 
-        closeModal();
-
-        return;
     }
 
 
-    periods.push({
-
-        start: date,
-
-        end: null
-
-    });
-
-
-    save();
-
-    closeModal();
-
-    renderCalendar();
-
-    renderRecords();
-
-    calculatePrediction();
-}
-
-
-/* =========================
-   设置月经结束
-========================= */
-
-function setEnd() {
-
-    const date = selectedDate;
-
-    // 找到最近一个还没有结束的周期
-
-    let record = [...periods]
-        .reverse()
-        .find(p => !p.end);
-
-
-    if (!record) {
-
-        alert("请先记录月经开始日期。");
-
-        return;
-    }
-
-
-    if (parseDate(date) < parseDate(record.start)) {
-
-        alert("结束日期不能早于开始日期。");
-
-        return;
-    }
-
-
-    record.end = date;
-
-    save();
-
-    closeModal();
-
-    renderCalendar();
-
-    renderRecords();
-
-    calculatePrediction();
-}
-
-
-/* =========================
-   保存
-========================= */
-
-function save() {
+    records.sort();
 
     localStorage.setItem(
-        "periodRecords",
-        JSON.stringify(periods)
+        "practiceRecords",
+        JSON.stringify(records)
     );
+
+
+    closeModal();
+
+    renderCalendar();
+
+    renderRecords();
+
+    updateStats();
+
 }
 
 
-/* =========================
-   判断月经日期
-========================= */
+/* ============================
+   统计本月
+============================ */
 
-function isPeriodDate(date) {
+function updateStats(){
 
-    const time = date.getTime();
+    const year =
+        currentDate.getFullYear();
 
-    return periods.some(p => {
-
-        const start = parseDate(p.start);
-
-        const end =
-            p.end ? parseDate(p.end) : start;
-
-        return time >= start.getTime()
-            && time <= end.getTime();
-    });
-}
+    const month =
+        currentDate.getMonth();
 
 
-/* =========================
-   计算平均周期
-========================= */
+    const monthRecords =
+        records.filter(date=>{
 
-function getAverageCycle() {
+            const d =
+                parseDate(date);
 
-    const completed =
-        periods.filter(p => p.end);
+            return(
+                d.getFullYear()===year &&
+                d.getMonth()===month
+            );
 
-    if (completed.length < 2) {
+        });
 
-        return 28;
+
+    document
+        .getElementById("monthCount")
+        .innerText =
+        monthRecords.length;
+
+
+    /* ======================
+       平均间隔
+    ====================== */
+
+    if(records.length < 2){
+
+        document
+            .getElementById("averageDays")
+            .innerText="暂无";
+
+        updateRank(null);
+
+        return;
+
     }
 
 
-    const cycles = [];
-
-    for (let i = 1; i < completed.length; i++) {
-
-        const previous =
-            parseDate(completed[i - 1].start);
-
-        const current =
-            parseDate(completed[i].start);
-
-        const cycle =
-            daysBetween(previous, current);
-
-        if (cycle >= 18 && cycle <= 60) {
-
-            cycles.push(cycle);
-        }
-    }
+    const dates =
+        records
+        .map(parseDate)
+        .sort((a,b)=>a-b);
 
 
-    if (cycles.length === 0) {
+    let intervals=[];
 
-        return 28;
+
+    for(
+        let i=1;
+        i<dates.length;
+        i++
+    ){
+
+        intervals.push(
+            daysBetween(
+                dates[i-1],
+                dates[i]
+            )
+        );
+
     }
 
 
     const total =
-        cycles.reduce((a, b) => a + b, 0);
+        intervals.reduce(
+            (a,b)=>a+b,
+            0
+        );
 
-    return Math.round(total / cycles.length);
+
+    const average =
+        total / intervals.length;
+
+
+    document
+        .getElementById("averageDays")
+        .innerText =
+        average.toFixed(1)+" 天";
+
+
+    updateRank(average);
+
 }
 
 
-/* =========================
-   获取最近一次月经
-========================= */
+/* ============================
+   称号系统
+============================ */
 
-function getLatestPeriod() {
+function updateRank(average){
 
-    if (periods.length === 0) {
+    const rank =
+        document.getElementById("rank");
 
-        return null;
-    }
-
-    return [...periods].sort(
-        (a, b) =>
-            parseDate(b.start) -
-            parseDate(a.start)
-    )[0];
-}
+    const comment =
+        document.getElementById("comment");
 
 
-/* =========================
-   预测
-========================= */
+    if(average === null){
 
-function calculatePrediction() {
+        rank.innerText =
+            "初入修行";
 
-    const latest = getLatestPeriod();
-
-    const nextElement =
-        document.getElementById("nextPeriod");
-
-    const ovulationElement =
-        document.getElementById("ovulationDate");
-
-
-    if (!latest) {
-
-        nextElement.innerText = "暂无记录";
-
-        ovulationElement.innerText = "暂无记录";
+        comment.innerText =
+            "尚无足够记录，继续积累修行记录吧。";
 
         return;
+
     }
 
 
-    const cycle = getAverageCycle();
+    if(average <= 3){
 
-    const start = parseDate(latest.start);
+        rank.innerText =
+            "🔥 合欢宗";
 
+        comment.innerText =
+            "道友修行勤勉，合欢大道已有小成。";
 
-    // 下一次月经
+    }
 
-    const nextPeriod =
-        addDays(start, cycle);
+    else if(average <= 7){
 
+        rank.innerText =
+            "🌙 清风明月流";
 
-    nextElement.innerText =
-        `${nextPeriod.getFullYear()}年${nextPeriod.getMonth()+1}月${nextPeriod.getDate()}日`;
+        comment.innerText =
+            "清风明月为伴，修行自有节律。";
 
+    }
 
-    // 排卵日：预计下一次月经前约14天
+    else if(average <= 30){
 
-    const ovulation =
-        addDays(nextPeriod, -14);
+        rank.innerText =
+            "🍃 逍遥散人";
 
+        comment.innerText =
+            "来去随心，不拘于一时。";
 
-    ovulationElement.innerText =
-        `${ovulation.getFullYear()}年${ovulation.getMonth()+1}月${ovulation.getDate()}日`;
+    }
+
+    else{
+
+        rank.innerText =
+            "❄️ 无情道";
+
+        comment.innerText =
+            "道心坚定，万般诱惑皆不过眼前云烟。";
+
+    }
+
 }
 
 
-/* =========================
-   获取预测日期
-========================= */
+/* ============================
+   历史记录
+============================ */
 
-function getPredictionData() {
-
-    const latest = getLatestPeriod();
-
-    if (!latest) return null;
-
-
-    const cycle = getAverageCycle();
-
-    const start = parseDate(latest.start);
-
-    const nextPeriod =
-        addDays(start, cycle);
-
-    const ovulation =
-        addDays(nextPeriod, -14);
-
-
-    // 排卵期暂定为排卵日前5天
-    // 到排卵日后1天
-
-    const fertileStart =
-        addDays(ovulation, -5);
-
-    const fertileEnd =
-        addDays(ovulation, 1);
-
-
-    return {
-
-        nextPeriod,
-
-        ovulation,
-
-        fertileStart,
-
-        fertileEnd
-    };
-}
-
-
-/* =========================
-   预测月经日期
-========================= */
-
-function isPredictedPeriod(date) {
-
-    const data = getPredictionData();
-
-    if (!data) return false;
-
-
-    const predictedStart =
-        data.nextPeriod;
-
-    const predictedEnd =
-        addDays(predictedStart, 5);
-
-
-    return date >= predictedStart
-        && date <= predictedEnd;
-}
-
-
-/* =========================
-   排卵期
-========================= */
-
-function isOvulationWindow(date) {
-
-    const data = getPredictionData();
-
-    if (!data) return false;
-
-
-    return date >= data.fertileStart
-        && date <= data.fertileEnd;
-}
-
-
-function isOvulationDay(date) {
-
-    const data = getPredictionData();
-
-    if (!data) return false;
-
-
-    return formatDate(date) ===
-           formatDate(data.ovulation);
-}
-
-
-/* =========================
-   记录列表
-========================= */
-
-function renderRecords() {
+function renderRecords(){
 
     const container =
         document.getElementById("records");
 
-    container.innerHTML = "";
+    container.innerHTML="";
 
 
-    if (periods.length === 0) {
+    if(records.length===0){
 
         container.innerHTML =
             `<div style="color:#aaa;font-size:13px;">
-                还没有月经记录
+                尚无修行记录
             </div>`;
 
         return;
+
     }
 
 
-    const sorted =
-        [...periods].sort(
-            (a, b) =>
-                parseDate(b.start) -
-                parseDate(a.start)
-        );
+    const reversed =
+        [...records].reverse();
 
 
-    sorted.forEach((p) => {
+    reversed.forEach(date=>{
 
         const div =
             document.createElement("div");
 
-        div.className = "record";
+        div.className=
+            "record-item";
 
 
-        let text =
-            `🩸 ${p.start}`;
+        div.innerHTML=
 
-        if (p.end) {
+            `☯ ${date}
 
-            text += ` ～ ${p.end}`;
+            <span
+                class="delete"
+                onclick="deleteRecord('${date}')">
 
-        } else {
-
-            text += ` ～ 记录中`;
-
-        }
-
-
-        div.innerHTML =
-            `${text}
-            <span class="delete"
-                  onclick="deleteRecord('${p.start}')">
                 删除
+
             </span>`;
 
 
         container.appendChild(div);
+
     });
+
 }
 
 
-/* =========================
-   删除记录
-========================= */
+/* ============================
+   删除
+============================ */
 
-function deleteRecord(start) {
+function deleteRecord(date){
 
-    if (!confirm("确定删除这条记录吗？")) {
+    if(
+        !confirm("确定删除这条记录吗？")
+    ){
 
         return;
+
     }
 
 
-    periods =
-        periods.filter(
-            p => p.start !== start
+    records =
+        records.filter(
+            x=>x!==date
         );
 
 
-    save();
+    localStorage.setItem(
+        "practiceRecords",
+        JSON.stringify(records)
+    );
+
 
     renderCalendar();
 
     renderRecords();
 
-    calculatePrediction();
+    updateStats();
+
 }
 
 </script>
